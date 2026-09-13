@@ -1,0 +1,74 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMinhasCompras.Views.ListaProduto"
+    Title="Produtos">
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="10">
+
+        <Label
+            Text="Minhas Compras"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center" />
+
+        <SearchBar
+            x:Name="searchBar"
+            Placeholder="Buscar produto..."
+            TextChanged="OnSearchTextChanged" />
+
+        <Label
+            Text="Produtos cadastrados"
+            FontSize="18"
+            Margin="0,10,0,5" />
+
+        <CollectionView
+            x:Name="listaProdutos"
+            SelectionMode="Single"
+            SelectionChanged="ProdutoSelecionado">
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border
+                        Padding="12"
+                        Margin="0,5"
+                        StrokeShape="RoundRectangle 8">
+
+                        <VerticalStackLayout
+                            Spacing="4">
+
+                            <Label
+                                Text="{Binding Descricao}"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}"
+                                FontSize="14" />
+
+                            <Label
+                                Text="{Binding Preco, StringFormat='Preço: R$ {0:F2}'}"
+                                FontSize="14" />
+
+                            <Label
+                                Text="Toque para editar"
+                                FontSize="12"
+                                Opacity="0.6" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
