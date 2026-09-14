@@ -12,6 +12,9 @@ namespace MauiAppMinhasCompras.Views
 
             _produto = produto;
 
+            pickerCategoria.SelectedItem = produto.Categoria;
+
+           
             txtDescricao.Text = produto.Descricao;
             txtQuantidade.Text = produto.Quantidade.ToString();
             txtPreco.Text = produto.Preco.ToString();
@@ -56,8 +59,10 @@ namespace MauiAppMinhasCompras.Views
             }
 
             _produto.Descricao = txtDescricao.Text;
+            _produto.Categoria = pickerCategoria.SelectedItem?.ToString();
             _produto.Quantidade = quantidade;
             _produto.Preco = preco;
+            
 
             await App.Db.Update(_produto);
 

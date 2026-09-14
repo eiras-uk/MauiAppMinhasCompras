@@ -19,6 +19,21 @@
             Placeholder="Buscar produto..."
             TextChanged="OnSearchTextChanged" />
 
+        <Picker
+            x:Name="pickerFiltroCategoria"
+            Title="Filtrar por categoria"
+            SelectedIndexChanged="OnCategoriaChanged">
+
+            <Picker.Items>
+                <x:String>Todas</x:String>
+                <x:String>Alimentos</x:String>
+                <x:String>Higiene</x:String>
+                <x:String>Limpeza</x:String>
+                <x:String>Outros</x:String>
+            </Picker.Items>
+
+        </Picker>
+
         <Label
             Text="Produtos cadastrados"
             FontSize="18"
@@ -45,6 +60,10 @@
                                 Text="{Binding Descricao}"
                                 FontSize="18"
                                 FontAttributes="Bold" />
+
+                            <Label
+                                Text="{Binding Categoria, StringFormat='Categoria: {0}'}"
+                                FontSize="14" />
 
                             <Label
                                 Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}"

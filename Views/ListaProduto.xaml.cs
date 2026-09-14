@@ -46,22 +46,46 @@ namespace MauiAppMinhasCompras.Views
         }
 
         private async void OnSearchTextChanged(
+        object sender,
+        TextChangedEventArgs e)
+        {
+            await FiltrarProdutos();
+        }
+        private async void OnCategoriaChanged(
             object sender,
-            TextChangedEventArgs e)
+            EventArgs e)
+        {
+            await FiltrarProdutos();
+        }
+        private async Task FiltrarProdutos()
         {
             try
             {
-                string texto = e.NewTextValue ?? string.Empty;
+                List<Produto> resultados =
+                    await App.Db.GetAll();
 
-                List<Produto> resultados;
+                string texto =
+                    searchBar.Text ?? string.Empty;
 
-                if (string.IsNullOrWhiteSpace(texto))
+                if (!string.IsNullOrWhiteSpace(texto))
                 {
-                    resultados = await App.Db.GetAll();
+                    resultados = resultados
+                        .Where(p => p.Descricao
+                            .Contains(
+                                texto,
+                                StringComparison.OrdinalIgnoreCase))
+                        .ToList();
                 }
-                else
+
+                string categoria =
+                    pickerFiltroCategoria.SelectedItem?.ToString()
+                    ?? "Todas";
+
+                if (categoria != "Todas")
                 {
-                    resultados = await App.Db.Search(texto);
+                    resultados = resultados
+                        .Where(p => p.Categoria == categoria)
+                        .ToList();
                 }
 
                 produtos.Clear();
@@ -79,14 +103,13 @@ namespace MauiAppMinhasCompras.Views
                     "OK");
             }
         }
-
         private async void ProdutoSelecionado(
             object sender,
             SelectionChangedEventArgs e)
         {
             try
             {
-                if (e.CurrentSelection.Count == 0)
+                if (e.CurrentSelection.Count == 0)  
                     return;
 
                 Produto produto =
